@@ -38,3 +38,9 @@ Thumbs.db
 
 # Backup files
 backups/
+
+# User uploads (resumes, profile pictures) - never commit
+/applications/
+/resumes/
+/profile_pictures/
+*.pdf

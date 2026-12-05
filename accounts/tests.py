@@ -9,7 +9,6 @@ from rest_framework.test import APITestCase, APIClient
 from rest_framework import status
 from rest_framework_simplejwt.tokens import RefreshToken
 from .models import CustomUser, WorkExperience, Education, Skill
-from .serializers import UserRegistrationSerializer, UserProfileSerializer
 import json
 
 User = get_user_model()
@@ -166,7 +165,7 @@ class UserRegistrationAPITest(APITestCase):
             'email': 'newuser@skillconnect.com',
             'first_name': 'New',
             'last_name': 'User',
-            'phone_number': '+91 9876543210',
+            'phone_number': '9876543210',
             'password': 'newpassword123',
             'confirm_password': 'newpassword123',
             'agreed_to_terms': True
@@ -180,6 +179,7 @@ class UserRegistrationAPITest(APITestCase):
             format='json'
         )
         
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertTrue(User.objects.filter(email='newuser@skillconnect.com').exists())
 
 class UserLoginAPITest(APITestCase):
